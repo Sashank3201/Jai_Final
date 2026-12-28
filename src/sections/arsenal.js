@@ -3,7 +3,7 @@ import { $, $$, isFinePointer } from '../lib/utils.js'
 import { flowPages, marksIn, pageTop, setPages } from '../lib/scroll.js'
 import { createReiatsu } from '../fx/reiatsu.js'
 
-/** 第二話 — 卍解 and the core stack, released row by row, then the chapter poem on a black page. */
+/** 第二話 — the big brushwork and the core stack, released row by row, then the chapter poem on a black page. */
 export function initArsenal({ reduce }) {
   const section = $('#arsenal')
   if (!section) return
@@ -41,35 +41,22 @@ export function initArsenal({ reduce }) {
     }),
   )
 
-  // The poem: each line surfaces out of the dark while the page is held, one line a turn.
-  // Only opacity and a rise (a blur would repaint the big type on every frame), following
-  // the page's eased glide exactly.
-  const verse = gsap.timeline({ scrollTrigger: { trigger: poem, start: 'top top', end: '+=300%', pin: true, scrub: true } })
-  lines.forEach((line, i) => {
-    verse.from(line, { autoAlpha: 0, y: 40, duration: 0.5, ease: 'power2.out' }, i * 0.6)
-    if (i < lines.length - 1) verse.addLabel(`line${i}`, '>')
-  })
-  verse
-    .from(sign, { autoAlpha: 0, x: -30, duration: 0.4 }, '>-0.1')
-    .to({}, { duration: 0.4 })
-    .addLabel('held', '-=0.2')
-    .to([lines, sign], { autoAlpha: 0, y: -30, duration: 0.5, stagger: 0.05 })
+  // The poem is one page. As it settles, its lines surface out of the dark one after another
+  // in their own time (about three seconds), so the reader turns the page once, not once a
+  // line. Only opacity and a rise: a blur would repaint the big type on every frame.
+  gsap
+    .timeline({ scrollTrigger: { trigger: poem, start: 'top 45%', toggleActions: 'play none none reverse' } })
+    .from(lines, { autoAlpha: 0, y: 32, duration: 0.9, stagger: 0.55, ease: 'power2.out' })
+    .from(sign, { autoAlpha: 0, x: -24, duration: 0.7, ease: 'power2.out' }, '>-0.3')
 
-  // The stack turns a screen at a time; the poem rests after each line, then mid-hold
-  // with every line (and the signature) on the page.
-  const rests = [...lines.slice(0, -1).map((_, i) => `line${i}`), 'held'].map((l) => verse.labels[l] / verse.duration())
+  // The stack turns a screen at a time; then the poem's page.
   setPages('arsenal', () => {
-    const st = verse.scrollTrigger
-    const body = flowPages(pageTop(section), st.start, marksIn(section))
-    const at = (f) => st.start + f * (st.end - st.start)
-    return {
-      stops: [...body.stops, ...rests.map(at)],
-      edges: body.edges,
-      spans: [{ from: st.start, to: st.end, duration: 1.4 }],
-    }
+    const verse = pageTop(poem)
+    const body = flowPages(pageTop(section), verse, marksIn(section))
+    return { stops: [...body.stops, verse], edges: body.edges }
   })
 
-  // 卍解 resolves out of a blur, then the bankai's name.
+  // The big kanji resolve out of a blur, then the bankai's name.
   gsap
     .timeline({ scrollTrigger: { trigger: kanji[0], start: 'top 80%', toggleActions: 'play none none reverse' } })
     .from(kanji, { autoAlpha: 0, scale: 1.25, filter: 'blur(16px)', duration: 1.1, stagger: 0.12, ease: 'expo.out' })

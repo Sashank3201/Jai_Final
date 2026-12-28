@@ -95,8 +95,11 @@ export function initJourney({ reduce }) {
     const lo = Math.floor(f)
     const hi = Math.min(N - 1, lo + 1)
     const t = f - lo
-    setLevel(Math.round(levels[lo] + (levels[hi] - levels[lo]) * t))
-    setXp(levels[hi] === levels[lo] ? 1 : t)
+    const level = levels[lo] + (levels[hi] - levels[lo]) * t
+    setLevel(Math.round(level))
+    // EXP toward the top level. (Not toward the next window: that starts over at every
+    // window, so at rest, exactly on one, rounding decided whether it showed empty or full.)
+    setXp(level / levels[N - 1])
     setFill(f / (N - 1))
     mana.setLevel(0.25 + 0.75 * (f / (N - 1)))
   }

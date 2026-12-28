@@ -92,7 +92,7 @@ Anime is the cinematography, not the costume.
 
 **Design system:** ink, warm paper, one vermillion accent (朱). Unbounded (display headlines, with a
 glitch-type effect: katakana decode + RGB-split bursts), Geist (body), Geist Mono (labels),
-Shippori Mincho (Japanese accents); the Yuji Boku brush only for 卍解, 領域展開 and 完. Hairlines,
+Shippori Mincho (Japanese accents); the Yuji Boku brush only for 斬魄, 領域展開 and 完. Hairlines,
 manga panel grid, screentone only as texture, no outlines or hard shadows, calmer easing.
 Chapter headings lead with what the section *is* (Profile, Capabilities…) and keep the anime
 chapter name as the subtitle.

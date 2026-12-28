@@ -100,6 +100,23 @@ export function initChapters() {
     })
   }
 
+  // The page runs on under the top bar: a fade in the colour of whichever chapter is behind
+  // it right now keeps the text from tangling with the seal, the counter and the menu button.
+  const shade = $('.navshade')
+  chapters.forEach((c) => {
+    const el = document.getElementById(c.id)
+    if (!el || c.id === 'prologue') return
+    ScrollTrigger.create({
+      trigger: el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el,
+      start: 'top 36px',
+      end: 'bottom 36px',
+      onToggle: (self) => {
+        if (self.isActive) shade.dataset.on = el.classList.contains('paper') ? 'paper' : 'night'
+        else if (self.direction < 0 && c.id === 'about') delete shade.dataset.on // back on the cover
+      },
+    })
+  })
+
   const bar = $('.hud__rule i')
   ScrollTrigger.create({
     start: 0,

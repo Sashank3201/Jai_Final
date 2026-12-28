@@ -170,12 +170,12 @@ export function createSword({
       return { left, right: left + el.offsetWidth, cy: top + el.offsetHeight / 2, bottom: top + el.offsetHeight }
     }
     const wide = W / H > 0.9
-    // The cover has no words: the spear is its picture, floating in the middle of the sky.
+    // The cover's picture is the spear, floating in the middle of the sky.
     // The tip recedes into the painting (z < 0) and the guard comes forward, so the blade
     // reads in perspective and the guard is seen from the hilt side.
     // Wide screens: the blade points up and back into the sky, the hilt and chain below and
     // to the right. Taller than wide: it comes down out of the open sky instead, hilt and
-    // chain up to the right. Either way the foot of the screen stays clear for the scroll cue.
+    // chain up to the right. Either way the foot of the screen stays clear for the nameplate and the scroll cue.
     // (The hero keeps a 600px minimum height, so measure the window, as hero.css does.)
     const V = Math.min(H, window.innerHeight)
     const heroTip = wide ? unproject(0.27 * W, 0.34 * V, -0.25, W, H) : unproject(0.1 * W, 0.6 * V, -0.4, W, H)

@@ -87,13 +87,16 @@
   pointer-events: none;
 }
 
-/* The cover has no words: a light fall-off at the foot is all the painting needs, so the
-   scroll cue reads over the grass. The stage is 100lvh tall but only 100svh is visible
-   while the mobile toolbars show, so the gradient is measured from the bottom of the
-   visible area (--hidden = lvh − svh), and the strip below it (behind the toolbars) stays
-   shaded. */
+/* A fall-off at the foot, deepest in the nameplate's corner, so its words read over the
+   grass while the sky and the spear stay clear. The stage is 100lvh tall but only 100svh is
+   visible while the mobile toolbars show, so the gradient is measured from the bottom of
+   the visible area (--hidden = lvh − svh), and the strip below it (behind the toolbars)
+   stays shaded. */
 .hero__shade {
-  background: linear-gradient(to top, rgba(6, 9, 14, 0.46) 0%, rgba(6, 9, 14, 0.16) 18%, rgba(6, 9, 14, 0) 36%);
+  --corner: radial-gradient(ellipse 62% 70% at 0% 100%, rgba(6, 9, 14, 0.8), rgba(6, 9, 14, 0) 100%);
+  background:
+    linear-gradient(to top, rgba(6, 9, 14, 0.62) 0%, rgba(6, 9, 14, 0.3) 24%, rgba(6, 9, 14, 0) 48%),
+    var(--corner);
   pointer-events: none;
 }
 
@@ -102,13 +105,15 @@
 @supports (height: 1lvh) {
   .hero__shade {
     --hidden: calc(100lvh - 100svh);
-    background: linear-gradient(
-      to top,
-      rgba(6, 9, 14, 0.46) 0,
-      rgba(6, 9, 14, 0.46) var(--hidden),
-      rgba(6, 9, 14, 0.16) calc(var(--hidden) + 18svh),
-      rgba(6, 9, 14, 0) calc(var(--hidden) + 36svh)
-    );
+    background:
+      linear-gradient(
+        to top,
+        rgba(6, 9, 14, 0.62) 0,
+        rgba(6, 9, 14, 0.62) var(--hidden),
+        rgba(6, 9, 14, 0.3) calc(var(--hidden) + 24svh),
+        rgba(6, 9, 14, 0) calc(var(--hidden) + 48svh)
+      ),
+      var(--corner);
   }
 }
 
@@ -123,7 +128,50 @@
   pointer-events: none;
 }
 
-/* The cover's one sign: scroll. A mouse whose wheel rolls, and below it a light running
+/* The nameplate: small enough to leave the cover to the painting */
+.hero__plate {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(28px, 6vh, 56px);
+  max-width: 34rem;
+}
+
+.hero__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.hero__role {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--white);
+}
+
+.hero__tagline {
+  margin-top: 0.9rem;
+  max-width: 28rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--white);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.hero__cta a {
+  pointer-events: auto;
+}
+
+/* The cue to scroll. A mouse whose wheel rolls, and below it a light running
    down a hairline; a touch screen has no wheel, so there it is the hairline alone. At
    rest (reduced motion) the wheel sits at the top and the hairline brightens downward. */
 .hero__scroll {
@@ -135,6 +183,10 @@
   justify-items: center;
   gap: 12px;
   filter: drop-shadow(0 1px 8px rgba(6, 9, 14, 0.45));
+}
+
+.hero__scroll-label {
+  color: var(--white);
 }
 
 .hero__mouse {
@@ -195,6 +247,36 @@
   80%,
   100% {
     transform: translateY(100%);
+  }
+}
+
+/* No room between the nameplate and the edge for a centred cue: it moves to the corner */
+@media (max-width: 1240px) {
+  .hero__scroll {
+    left: auto;
+    right: var(--gutter);
+    translate: none;
+  }
+}
+
+/* Phones: the name, the role and the way in; the tagline comes with About Me */
+@media (max-width: 720px) {
+  .hero__tagline {
+    display: none;
+  }
+}
+
+/* Phones on their side: no height to spare for the tagline either */
+@media (max-height: 480px) {
+  .hero__tagline {
+    display: none;
+  }
+}
+
+/* The narrowest phones: the hairline alone, clear of the buttons */
+@media (max-width: 379.98px) {
+  .hero__scroll-label {
+    display: none;
   }
 }
 

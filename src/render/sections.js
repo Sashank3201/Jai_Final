@@ -2,15 +2,19 @@ import { chapterById } from '../data/chapters.js'
 import { esc, picture, chapterHead, glitchText, seal, arrow, external, COVER_SIZES, HERO_PORTRAIT, portraitArt } from './helpers.js'
 
 // ── 序章 Prologue ──────────────────────────────────────────────────────────────
-// The cover has no words: the painting, the spear and a cue to scroll. The name is revealed
-// on the title card after the cut; that card is decorative, so the heading and the tagline
-// are kept for screen readers.
+// The cover: the painting and the spear, and at their foot a quiet nameplate, so a visitor
+// knows whose site this is, and can go straight to the work, before turning a page. The full
+// name is revealed on the title card after the cut; that card is decorative, so the heading
+// here gives it to screen readers.
 export function hero(p) {
   const next = chapterById.about
   const fullName = p.fullName ?? p.name
   // The title card's full name breaks after the family name, never inside the given names.
   const [family, ...given] = fullName.split(' ')
   const cardName = [family, given.join(' ')].filter(Boolean)
+  const resume = p.resume
+    ? `<a class="btn btn--ghost" href="${esc(p.resume)}" target="_blank" rel="noopener" data-cursor="Open">Résumé ${external}</a>`
+    : ''
   return `<section class="hero" id="prologue" data-chapter="prologue" aria-label="Introduction">
     <div class="hero__stage">
       <div class="hero__fallback">
@@ -26,9 +30,18 @@ export function hero(p) {
       </div>
       <canvas class="hero__petals" aria-hidden="true"></canvas>
       <div class="hero__content">
-        <h1 class="sr-only">${esc(fullName)} — ${esc(p.role)}</h1>
-        <p class="sr-only">${esc(p.tagline)}</p>
+        <div class="hero__plate">
+          <h1 class="hero__name"><span class="sr-only">${esc(fullName)}</span><span aria-hidden="true">${esc(p.name)}</span></h1>
+          <p class="hero__role kicker">${esc(p.role)}</p>
+          <p class="hero__tagline">${esc(p.tagline)}</p>
+          <div class="hero__cta">
+            <a class="btn btn--light" href="#projects" data-goto="projects" data-cursor="Work">View projects ${arrow}</a>
+            <a class="btn btn--ghost" href="#contact" data-goto="contact" data-cursor="Say hi">Contact</a>
+            ${resume}
+          </div>
+        </div>
         <div class="hero__scroll" aria-hidden="true">
+          <span class="hero__scroll-label kicker">Scroll</span>
           <span class="hero__mouse"><i></i></span>
           <span class="hero__trail"><i></i></span>
         </div>
@@ -90,7 +103,7 @@ export function arsenal(p) {
           <span class="stack__name">${esc(w.name)}</span>
           <span class="stack__cmd">“${esc(w.command)}”</span>
         </span>
-        <span class="stack__form">${bankai ? 'Bankai · 卍解' : 'Shikai · 始解'}</span>
+        <span class="stack__form">${bankai ? 'Bankai' : 'Shikai'}</span>
         <span class="stack__sweep" aria-hidden="true"></span>
       </li>`
     })
@@ -98,9 +111,9 @@ export function arsenal(p) {
   return `<section class="chapter arsenal" id="arsenal" data-chapter="arsenal">
     <canvas class="arsenal__reiatsu" aria-hidden="true"></canvas>
     <div class="arsenal__body">
-      <p class="arsenal__kanji" aria-hidden="true"><span>卍</span><span>解</span><em class="arsenal__bankai">${esc(a.bankai)}</em></p>
+      <p class="arsenal__kanji" aria-hidden="true">${[...a.kanji].map((k) => `<span>${esc(k)}</span>`).join('')}<em class="arsenal__bankai">${esc(a.bankai)}</em></p>
       ${chapterHead('arsenal', { light: true })}
-      <p class="stack__legend kicker"><span><b>Bankai 卍解</b> — production-grade</span><span><b>Shikai 始解</b> — working knowledge</span></p>
+      <p class="stack__legend kicker"><span><b>Bankai</b> — production-grade</span><span><b>Shikai</b> — working knowledge</span></p>
       <ol class="stack">${rows}</ol>
     </div>
     <div class="arsenal__poem">

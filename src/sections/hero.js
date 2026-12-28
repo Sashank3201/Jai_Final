@@ -74,9 +74,10 @@ export function initHero({ reduce }) {
 
   const cardGlitch = $$('.hero__card .glitch', hero)
   const scrollHint = $('.hero__scroll', hero)
+  const plate = $$('.hero__plate > *', hero)
 
-  // The cover has no words, so the top bar's name and the page counter stay off it until
-  // the reader moves (index.html sets the class before the first paint).
+  // The cover carries its own nameplate, so the top bar's name and the page counter stay off
+  // it until the reader moves (index.html sets the class before the first paint).
   const root = document.documentElement
   const atCover = () => root.classList.toggle('is-cover', window.scrollY < 2)
   window.addEventListener('scroll', atCover, { passive: true })
@@ -141,8 +142,13 @@ export function initHero({ reduce }) {
     dirty = true
   }
 
+  // The painting drifts against the pointer by up to this much, so it's drawn that much
+  // larger than the screen all round: its edges never come into view.
+  const DRIFT_X = 14
+  const DRIFT_Y = 8
+
   const coverRect = (img) => {
-    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight) * state.zoom
+    const s = Math.max((w + 2 * DRIFT_X) / img.naturalWidth, (h + 2 * DRIFT_Y) / img.naturalHeight) * state.zoom
     const dw = img.naturalWidth * s
     const dh = img.naturalHeight * s
     return [(w - dw) / 2 + state.mx, (h - dh) / 2 + state.my, dw, dh]
@@ -205,9 +211,9 @@ export function initHero({ reduce }) {
   }
 
   gsap.ticker.add(() => {
-    state.mx += (pointer.x * -14 - state.mx) * 0.05
-    state.my += (pointer.y * -8 - state.my) * 0.05
-    if (Math.abs(pointer.x * -14 - state.mx) > 0.05) dirty = true
+    state.mx += (pointer.x * -DRIFT_X - state.mx) * 0.05
+    state.my += (pointer.y * -DRIFT_Y - state.my) * 0.05
+    if (Math.abs(pointer.x * -DRIFT_X - state.mx) > 0.05) dirty = true
     if (dirty) {
       draw()
       dirty = false
@@ -260,7 +266,7 @@ export function initHero({ reduce }) {
 
   // ── Initial (pre-intro) state ───────────────────────────────────────────────
   cardGlitch.forEach(conceal)
-  gsap.set(scrollHint, { autoAlpha: 0, y: 14 })
+  gsap.set([scrollHint, plate], { autoAlpha: 0, y: 14 })
   gsap.set(shade, { autoAlpha: 0 })
   gsap.set(card, { autoAlpha: 0, y: 30 })
 
@@ -317,8 +323,8 @@ export function initHero({ reduce }) {
     .call(() => cardGlitch.forEach((g) => decode(g, { duration: 0.9 })), null, 0.76)
     .to({}, { duration: 0.12 })
 
-  // ── Intro (plays as the loader opens): the painting settles, the spear burns into
-  // being, and once it has formed, the cue to scroll ───────────────────────────
+  // ── Intro (plays as the loader opens): the painting settles and the nameplate rises in
+  // while the spear burns into being; once it has formed, the cue to scroll ─────
   const intro = () => {
     const t = gsap.timeline({ defaults: { ease: 'expo.out' } })
     t.to(state, { zoom: 1, duration: 2.8, onUpdate: redraw }, 0)
@@ -332,6 +338,7 @@ export function initHero({ reduce }) {
         },
       }, 0.2)
       .call(() => swordReady.then((s) => s?.materialize()), null, 0.35)
+      .to(plate, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.6)
       .to(scrollHint, { autoAlpha: 1, y: 0, duration: 1.4 }, 1.9)
     return t
   }
