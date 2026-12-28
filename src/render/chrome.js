@@ -17,7 +17,8 @@ export function loader(p) {
 }
 
 export function nav(p) {
-  return `<header class="nav">
+  return `<div class="navshade" aria-hidden="true"></div>
+  <header class="nav">
     <a class="nav__seal" href="#prologue" data-goto="prologue" aria-label="${esc(p.name)} — back to the first page" data-cursor="Top">
       <span>${esc(p.initial)}</span>
     </a>

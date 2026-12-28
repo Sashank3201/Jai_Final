@@ -5,9 +5,9 @@ different anime, and the story moves from noon to night as you scroll.
 
 | Chapter | Homage | Section |
 |---|---|---|
-| 序章 Prologue | JoJo / manga | Hero — a wordless cover: the spear over the painting and a cue to scroll; then the cut, the painting shatters into manga panels and turns to screentone ink, and your full name is revealed |
+| 序章 Prologue | JoJo / manga | Hero — the cover: the spear over the painting, a nameplate with links to the work, and a cue to scroll; then the cut, the painting shatters into manga panels and turns to screentone ink, and your full name is revealed |
 | 第一話 Romance Dawn | One Piece | About Me — photo, bio, facts |
-| 第二話 Bankai | Bleach | Technical Skills — blades released with a katana slash, then the chapter poem |
+| 第二話 Bankai | Bleach | Technical Skills — blades released with a katana slash, then the chapter poem, which surfaces line by line on one page |
 | 第三話 Mission Log | Naruto | Projects — horizontal track of mission cards |
 | 第四話 Arise | Solo Leveling | Experience — System windows, level / rank / EXP climb as you scroll |
 | 第五話 Domain Expansion | Jujutsu Kaisen | Contact Me — 領域展開 opens the night valley |
@@ -37,7 +37,7 @@ from that file at build time, so you never need to touch the markup.
 
 - Photo for the WANTED poster: put it in `public/images/` and set `photo: 'images/me.webp'`.
 - Project screenshots: set `image` on each project (otherwise a manga focus-line panel is drawn).
-- Link previews: set `site` to the deployed address (e.g. `https://you.vercel.app`) so LinkedIn,
+- Link previews: `site` is the deployed address; change it if the site moves, so LinkedIn,
   WhatsApp and X show the `public/og.jpg` card. Re-shoot it at 1200×630 if you change the hero.
 - Chapter titles, colours and order: [`src/data/chapters.js`](src/data/chapters.js).
 

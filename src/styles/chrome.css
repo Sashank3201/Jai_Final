@@ -182,6 +182,38 @@ html:not(.js) .loader {
   rotate: 0deg;
 }
 
+/* The fade under the top bar (initChapters in src/sections/chrome.js picks the colour).
+   Below the counter and the open menu; both layers only ever change opacity. */
+.navshade {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 790;
+  height: calc(2 * clamp(14px, 2.4vh, 24px) + 40px);
+  pointer-events: none;
+}
+
+.navshade::before,
+.navshade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.navshade::before {
+  background: linear-gradient(to bottom, #e9e6df 72%, rgba(233, 230, 223, 0)); /* paper, with its grain */
+}
+
+.navshade::after {
+  background: linear-gradient(to bottom, #0a0a0b 72%, rgba(10, 10, 11, 0));
+}
+
+.navshade[data-on='paper']::before,
+.navshade[data-on='night']::after {
+  opacity: 1;
+}
+
 /* Lives outside .nav: a fixed element is its own stacking context, so the blend
    must sit on the fixed element itself to reach the page behind it. */
 .nav__vol {
@@ -295,8 +327,8 @@ html:not(.js) .loader {
     visibility 0.5s;
 }
 
-/* Both keep off the wordless cover; the counter also steps aside on the back cover,
-   which has its own credits line. */
+/* Both keep off the cover, which has its own nameplate; the counter also steps aside on the
+   back cover, which has its own credits line. */
 .is-cover .nav__vol,
 .is-cover .hud,
 .hud.is-away {
@@ -400,7 +432,7 @@ html:not(.js) .loader {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
-  color: rgba(251, 250, 247, 0.45);
+  color: rgba(251, 250, 247, 0.6);
 }
 
 .menu__label {
@@ -526,6 +558,18 @@ html:not(.js) .loader {
 .cursor.is-hover .cursor__label.has-text {
   opacity: 1;
   transform: none;
+}
+
+/* Short laptop screens: the text runs down to the foot, so the counter joins the top bar,
+   beside the menu button. */
+@media (min-width: 720.02px) and (max-height: 760px) {
+  .hud {
+    top: clamp(14px, 2.4vh, 24px);
+    bottom: auto;
+    left: auto;
+    right: calc(var(--gutter) + 180px);
+    height: 40px;
+  }
 }
 
 @media (max-width: 720px) {

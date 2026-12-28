@@ -60,14 +60,14 @@
 .poem__sign {
   font-family: var(--font-mincho);
   font-style: italic;
-  color: rgba(244, 239, 228, 0.5);
+  color: rgba(244, 239, 228, 0.64);
   padding-left: clamp(1rem, 6vw, 6rem);
 }
 
 .arsenal__body {
   position: relative;
   max-width: 1400px;
-  padding-top: 10vh;
+  padding-top: max(88px, 10vh); /* the heading's first line starts below the top bar */
   padding-bottom: 6vh;
 }
 
@@ -103,14 +103,14 @@
   z-index: 1;
 }
 
-/* Narrow screens: 卍解 gets a band of its own above the heading */
+/* Narrow screens: the big kanji get a band of their own above the heading */
 @media (max-width: 899.98px) {
   .arsenal__body {
     padding-top: calc(84px + clamp(5.5rem, 15vw, 14rem) + 12px);
   }
 }
 
-/* Keep the heading's ruled line clear of the big 卍解 */
+/* Keep the heading's ruled line clear of the big kanji */
 @media (min-width: 900px) {
   .arsenal .chead {
     max-width: 58%;
@@ -122,7 +122,7 @@
   flex-wrap: wrap;
   gap: 0.6rem 2rem;
   margin: calc(-1 * clamp(24px, 4vh, 48px)) 0 clamp(24px, 4vh, 40px);
-  color: rgba(244, 239, 228, 0.5);
+  color: rgba(244, 239, 228, 0.64);
 }
 
 .stack__legend b {
@@ -153,7 +153,7 @@
 .stack__idx {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: rgba(244, 239, 228, 0.4);
+  color: rgba(244, 239, 228, 0.58);
 }
 
 .stack__main {
@@ -176,15 +176,15 @@
   font-family: var(--font-mincho);
   font-style: italic;
   font-size: 0.92rem;
-  color: rgba(244, 239, 228, 0.5);
+  color: rgba(244, 239, 228, 0.64);
 }
 
 .stack__form {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(244, 239, 228, 0.45);
+  color: rgba(244, 239, 228, 0.64);
   white-space: nowrap;
 }
 

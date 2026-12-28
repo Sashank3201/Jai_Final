@@ -3,7 +3,8 @@ import { $, $$ } from '../lib/utils.js'
 import { setPages } from '../lib/scroll.js'
 
 /** 第三話 — case-study cards ride a horizontal track. The track's slide is the whole motion:
- *  no per-card effects run while it moves. Stacked on phones, each card rises in once. */
+ *  no per-card effects run while it moves. Stacked on phones (and in windows too short to
+ *  hold a whole card), each card rises in once. */
 export function initMissions({ reduce }) {
   const section = $('#projects')
   if (!section) return
@@ -13,8 +14,9 @@ export function initMissions({ reduce }) {
   const bar = $('.missions__bar i', section)
 
   const mm = gsap.matchMedia()
-  mm.add({ desktop: '(min-width: 900px)', mobile: '(max-width: 899.98px)' }, (ctx) => {
-    if (reduce || ctx.conditions.mobile) {
+  const TRACK = '(min-width: 900px) and (min-height: 560px)'
+  mm.add({ track: TRACK, stack: `not all and ${TRACK}` }, (ctx) => {
+    if (reduce || !ctx.conditions.track) {
       section.classList.add('is-stacked')
       // One move per card, opacity and transform only.
       if (!reduce)

@@ -12,11 +12,11 @@ export const profile = {
   role: 'AI Developer',
   tagline: 'I design and ship AI systems — LLM agents, retrieval pipelines and computer vision — from first experiment to production.',
   location: '', // e.g. 'Hyderabad, India' — shown in the profile when set
-  status: 'Open to AI engineering roles · 2026',
+  status: 'Open to AI engineering roles',
   photo: 'images/me.webp',
   photoPosition: '50% 92%', // which part of the photo the profile frame shows
   resume: '', // e.g. 'resume.pdf' in /public — adds a Résumé button when set
-  site: '', // e.g. 'https://jaikarthik.vercel.app' — link previews (LinkedIn, WhatsApp, X) need the full address
+  site: 'https://jai-final-one.vercel.app', // the deployed address: link previews (LinkedIn, WhatsApp, X) need it in full
 
   about: {
     // DRAFT bio — replace with your own 2–3 sentences.
@@ -35,7 +35,8 @@ export const profile = {
 
   // Bleach-style arsenal. form: 'Bankai' (mastered) or 'Shikai' (comfortable). Placeholder list.
   arsenal: {
-    bankai: '天逆鉾', // Ama no Sakahoko, the Inverted Spear of Heaven — written beside 卍解 at the top of the chapter
+    kanji: '斬魄', // zanpaku, 'soul-cutting', as in Bleach's 斬魄刀 — the big brushwork at the top of the chapter
+    bankai: '天逆鉾', // Ama no Sakahoko, the Inverted Spear of Heaven — written small beside it
     poem: [
       'We fear the blank page',
       'because it shows us nothing.',
